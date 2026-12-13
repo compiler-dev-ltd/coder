@@ -1,4 +1,9 @@
 name: ci
+on:
+  workflow_dispatch: null
+  push:
+    branches:
+    - compiler/speed
 permissions:
   contents: read
 jobs:
@@ -11,6 +16,8 @@ jobs:
         os:
         - ubuntu-latest
     steps:
+    - name: Install en_US.UTF-8 locale (missing on compiler.dev image)
+      run: sudo apt-get update -y && sudo apt-get install -y locales && sudo locale-gen en_US.UTF-8 && sudo update-locale LANG=en_US.UTF-8
     - name: Checkout
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       with:
@@ -108,6 +115,8 @@ jobs:
     runs-on: compiler-16cpu
     timeout-minutes: 30
     steps:
+    - name: Install en_US.UTF-8 locale (missing on compiler.dev image)
+      run: sudo apt-get update -y && sudo apt-get install -y locales && sudo locale-gen en_US.UTF-8 && sudo update-locale LANG=en_US.UTF-8
     - name: Checkout
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       with:
@@ -161,8 +170,3 @@ jobs:
       if: always()
       with:
         api-key: ${{ secrets.DATADOG_API_KEY }}
-on:
-  workflow_dispatch: null
-  push:
-    branches:
-    - compiler/speed
